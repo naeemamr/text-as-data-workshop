@@ -8,7 +8,7 @@ This folder stores the lightweight workshop sample (~3,000 rows) and pre-compute
 
 | File | Primary Key | Columns | Produced By |
 | :--- | :--- | :--- | :--- |
-| `postings_sample.csv` | `job_id` | `job_id`, `title`, `company_name`, `description`, `text_clean`, `occupation`, `formatted_experience_level`, `salary_annual_usd` (nullable), `split` (`train` \| `gold` \| `unlabelled`) | `scripts/prepare_sample.py` |
+| `postings_sample.csv` | `job_id` | `job_id`, `title`, `company_name`, `occupation`, `experience_level`, `formatted_work_type`, `location`, `salary_annual_usd` (nullable), `split` (`train` \| `gold` \| `unlabelled`), `description` | `scripts/prepare_sample.py` |
 | `train_labels.csv` | `job_id` | `job_id`, `code` (`0` / `1` / `2`), `label_source`, `audited` | `scripts/run_llm_labels.py` + human audit |
 | `gold_labels.csv` | `job_id` | `job_id`, `code` (`0` / `1` / `2`), `n_coders`, `agreed` | Stand-in builder gold set (replaceable at 12:30 with merged 10:15 attendee annotations) |
 | `llm_labels.csv` | `job_id` | `job_id`, `code` (`0` / `1` / `2`), `label_str` (`none` / `data` / `ai`), `evidence`, `confidence`, `model`, `run_date` | `scripts/run_llm_labels.py` |
