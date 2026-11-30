@@ -82,7 +82,13 @@ def code_single_posting(
 
 
 def export_starter_train_csv(sample_df: pd.DataFrame, llm_df: pd.DataFrame) -> None:
-    """Write starter data/train_labels.csv for human audit in VS Code."""
+    """Write starter data/train_labels.csv only if no human-coded file exists yet."""
+    if TRAIN_LABELS_PATH.exists():
+        existing_train = pd.read_csv(TRAIN_LABELS_PATH)
+        if "audited" in existing_train.columns and existing_train["audited"].any():
+            print(f"Skipping {TRAIN_LABELS_PATH} (human-audited labels already present).")
+            return
+
     train_jobs = sample_df.loc[sample_df["split"] == "train", ["job_id", "title", "occupation"]]
     merged = train_jobs.merge(
         llm_df[["job_id", "code", "label_str", "evidence", "confidence", "model"]],
