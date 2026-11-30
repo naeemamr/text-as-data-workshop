@@ -1,0 +1,101 @@
+job_id,code,label_str,evidence,confidence,model,run_date
+3901667990,1,data,"performing a variety of budget functions involving the formulation, execution, and/or analysis of budgets and economic and cost analysis studies",1.0,gemini-3.1-flash-lite,2026-11-30
+3904961818,0,none,"Develop and maintain project budgets, ensuring accuracy and adherence to financial constraints.",0.9,gemini-3.1-flash-lite,2026-11-30
+3898173500,1,data,Contractor will be required to analyze data and provide documentation for business objectives and user needs using Alteryx.,1.0,gemini-3.1-flash-lite,2026-11-30
+3905876617,0,none,"You will be responsible for analyzing, implementing, and maintaining various employee benefit plans to ensure they meet the needs of our workforce.",0.9,gemini-3.1-flash-lite,2026-11-30
+3901629178,1,data,"Excel experience, including vlook-ups and pivot tables",1.0,gemini-3.1-flash-lite,2026-11-30
+3891077235,1,data,"Experience in financial statement preparation and analysis, report preparation and analysis, general ledger systems and strong analytical and research skills are required.",1.0,gemini-3.1-flash-lite,2026-11-30
+3902828748,1,data,Perform periodic continuous monitoring exercises utilizing data analytic techniques,1.0,gemini-3.1-flash-lite,2026-11-30
+3904705655,1,data,"Proficiency in modeling, presentation, and data visualization tools (MS Excel, MS PowerPoint, Oracle BI, Power BI)",1.0,gemini-3.1-flash-lite,2026-11-30
+3901630846,0,none,"Work cross-functionally to build and execute the GTM strategy, including timelines, communications (internal + external), training, campaigns, and KPIs",0.9,gemini-3.1-flash-lite,2026-11-30
+3887475102,0,none,"The Part-Time HR Generalist is responsible for managing HR functions, including employee onboarding, compensation and benefits administration, policy implementation, reporting to unemployment and different state offices.",1.0,gemini-3.1-flash-lite,2026-11-30
+3891259575,0,none,"Administrative functions include new student orientation and sign-up process, student payment processing, equipment sales, volunteer teacher scheduling, and event planning and execution.",1.0,gemini-3.1-flash-lite,2026-11-30
+3887480628,1,data,Work closely with the Data / Analytics team to garner relevant client and industry insights,0.9,gemini-3.1-flash-lite,2026-11-30
+3905813780,1,data,"Assist management in the annual preparation of a detailed forecast including projected billable hours, sales, gross profit and net profit",0.9,gemini-3.1-flash-lite,2026-11-30
+3894952137,1,data,Leverage business process knowledge and data querying skills to obtain / validate / analyze data.,1.0,gemini-3.1-flash-lite,2026-11-30
+3905205427,1,data,"Adjusts manpower based upon sales forecasting, past trending and/or machine capability rates",0.9,gemini-3.1-flash-lite,2026-11-30
+3903874249,2,ai,"Familiarity with emerging trends and technologies in talent acquisition, such as applicant tracking systems and AI-driven recruitment tools",1.0,gemini-3.1-flash-lite,2026-11-30
+3901937821,0,none,Developing long lasting and high-quality business relationships with clients by instilling trust and confidence,0.9,gemini-3.1-flash-lite,2026-11-30
+3905306839,1,data,"The underwriter analyzes, with a high level of technical expertise, exposures to loss, develops an adequate premium charge for the exposure.",1.0,gemini-3.1-flash-lite,2026-11-30
+3901992922,0,none,"The Tax Associate, Core Tax Services is responsible for utilizing their educational background as well as communication and organizational skills by assisting with the preparation of tax returns.",0.9,gemini-3.1-flash-lite,2026-11-30
+3889770752,1,data,"Experience in formulating A/B testing hypotheses and utilizing analytics tools to track, analyze, and communicate data and marketing performance.",1.0,gemini-3.1-flash-lite,2026-11-30
+3906098148,1,data,Creates monthly management reporting package with financial statements and supporting documentation and analysis.,1.0,gemini-3.1-flash-lite,2026-11-30
+3905309826,1,data,Develop and manage financial models to forecast cash flows accurately.,1.0,gemini-3.1-flash-lite,2026-11-30
+3904370198,1,data,"Manages the plant’s budgeting, forecasting and strategic planning. Performs all aspects of general accounting and assists with audits, reconciliations and analysis of capital projects.",1.0,gemini-3.1-flash-lite,2026-11-30
+3905391652,1,data,"Utilize your perfect knowledge of SQL to extract, transform, and load data from various sources.",1.0,gemini-3.1-flash-lite,2026-11-30
+3906222897,1,data,Analyze business performance and respond to opportunities through education and operational adjustments.,0.9,gemini-3.1-flash-lite,2026-11-30
+3903432391,1,data,"Advanced understanding of Microsoft Excel (i.e., you can split columns, perform V-lookups, and create pivot tables)",1.0,gemini-3.1-flash-lite,2026-11-30
+3887585654,1,data,"Knowledge of portfolio accounting systems, business intelligence tools, and relational databases.",1.0,gemini-3.1-flash-lite,2026-11-30
+3902876608,1,data,"Develop and perform analytical procedures, assessing results.",1.0,gemini-3.1-flash-lite,2026-11-30
+3904583917,0,none,"This is a role in sales and your day to day will involve various sales activities, especially with a focus on new business development!",1.0,gemini-3.1-flash-lite,2026-11-30
+3903816230,1,data,"Perform detailed, quantitative analysis; build Excel models; and prepare operational and financial projections.",1.0,gemini-3.1-flash-lite,2026-11-30
+3900071529,1,data,"Revenue and utilization forecasting / reporting, Monthly P&L’s, Quarterly Reviews & Analysis, Project level accounting, Budgeting, Provide financial analysis and recommendations",1.0,gemini-3.1-flash-lite,2026-11-30
+3894298148,0,none,We are looking to speak with experienced agency recruiters who have an interest in a managerial role to lead a team,1.0,gemini-3.1-flash-lite,2026-11-30
+3902353388,1,data,"Proficiency in financial modeling, analysis, and reporting with a deep understanding of GAAP and financial principles.",1.0,gemini-3.1-flash-lite,2026-11-30
+3901629896,1,data,"Provide investment analysis and recommendations utilizing our model portfolios. Conduct Cash Flow Assessment analysis. Obtain, track, and analyze client data.",1.0,gemini-3.1-flash-lite,2026-11-30
+3901937691,1,data,"Strong analytical skills, with the ability to interpret data and make informed decisions.",1.0,gemini-3.1-flash-lite,2026-11-30
+3891807249,2,ai,Experience in working with Machine Learning solutions would be an added advantage.,1.0,gemini-3.1-flash-lite,2026-11-30
+3905289584,0,none,The Behavioral Health Consultant will primarily be responsible for providing integrated clinical behavioral health services in a manner that upholds the health center's mission.,1.0,gemini-3.1-flash-lite,2026-11-30
+3894920908,1,data,"Perform Excess and Obsolete analysis monthly, working with Operations to identify areas of concern and opportunities to mitigate exposure.",1.0,gemini-3.1-flash-lite,2026-11-30
+3902953318,1,data,"Utilize the Firm’s CRM to enter data, analyze trends, and make recommendations to the Marketing and Business Development team",1.0,gemini-3.1-flash-lite,2026-11-30
+3905248823,2,ai,Assist the BI team in researching the integration of AI into reporting and automation.,1.0,gemini-3.1-flash-lite,2026-11-30
+3904507623,0,none,"A Branch Banking Client Consultant I provides customers with high quality, prompt, and professional financial services.",1.0,gemini-3.1-flash-lite,2026-11-30
+3906247503,1,data,"Develop benchmarks, timelines, and mechanisms to measure event and sponsorship success; report out monthly.",0.9,gemini-3.1-flash-lite,2026-11-30
+3903478247,0,none,"The role focuses on business growth strategy, industry expertise, and managing consulting projects within the energy sector without requiring specific data or AI technical skills.",0.9,gemini-3.1-flash-lite,2026-11-30
+3903860575,1,data,"Prepare and present metrics/analytics to management including the current state of our talent pipelines, critical roles, engagement, and talent development efforts.",1.0,gemini-3.1-flash-lite,2026-11-30
+3905888310,1,data,Proficient in conducting detailed Customer Lifetime Value (LTV) analysis and cohort analysis.,1.0,gemini-3.1-flash-lite,2026-11-30
+3901964518,1,data,"Prepare information and reports by collecting, analyzing and summarizing data and trends",1.0,gemini-3.1-flash-lite,2026-11-30
+3904413403,1,data,"Creating SQL queries from scratch using real business data; Highly proficient knowledge of Excel (pivot tables, VLOOKUP, formulas, functions) Data analysis & manipulation Python",1.0,gemini-3.1-flash-lite,2026-11-30
+3898136518,1,data,"Strong understanding of cash flow analysis and demonstrated analytical skills with the ability to calculate NOI, DSC, ROC, IRR, etc.",1.0,gemini-3.1-flash-lite,2026-11-30
+3902757680,1,data,"Skill in: Analyzing financial information. Performing mathematical calculations. Operating standard office equipment and using required software applications, including word processing, spreadsheets and data bases.",1.0,gemini-3.1-flash-lite,2026-11-30
+3900955209,1,data,Ability to harness financial data to inform decisions,1.0,gemini-3.1-flash-lite,2026-11-30
+3888031326,0,none,"Develop and implement a TikTok content strategy tailored to college students, highlighting the benefits of DocuSight AI for their academic life.",1.0,gemini-3.1-flash-lite,2026-11-30
+3894558248,1,data,Update actuals and forecast templates using Adaptive Planning (budgeting tool)Budget to Actual variance analysisPrepare monthly forecast and accrual files,1.0,gemini-3.1-flash-lite,2026-11-30
+3903815705,1,data,"Understand data sourcing requirements, map them to Data Models, identify Gaps, Design solution for gaps.",1.0,gemini-3.1-flash-lite,2026-11-30
+3905359928,0,none,"Trade Sales Consultants are charged with developing long-term, mutually beneficial relationships with builders, contractors, architects, trade organizations and consumer clients.",1.0,gemini-3.1-flash-lite,2026-11-30
+3903453926,1,data,"execute competitive, web, and data analytics to inform product features/priorities",1.0,gemini-3.1-flash-lite,2026-11-30
+3901948190,1,data,"During delivery phase, the Data Analyst will develop the codes to analyze data using following tools -o Google Sheets/App Scriptso Google PLX Scripts or SQL",1.0,gemini-3.1-flash-lite,2026-11-30
+3902743889,1,data,Generate regular and ad hoc reports from various HR systems and must be knowledgeable in Excel.,1.0,gemini-3.1-flash-lite,2026-11-30
+3891269617,1,data,Develop financial models to support strategic decision-making and long-term planning.,1.0,gemini-3.1-flash-lite,2026-11-30
+3901348471,1,data,providing market analysis,0.9,gemini-3.1-flash-lite,2026-11-30
+3902840735,1,data,Analytical skills with the ability to analyze data for insights.,1.0,gemini-3.1-flash-lite,2026-11-30
+3904960049,1,data,Prepare monthly consolidated P& L and Balance Sheet flux analysis for management reporting,1.0,gemini-3.1-flash-lite,2026-11-30
+3884847999,2,ai,Knowledge of text analysis or machine learning principles,1.0,gemini-3.1-flash-lite,2026-11-30
+3901341714,1,data,"Analyze property level information from various sources including income statements, rent rolls, reimbursements, occupancy statistics to put together an indication of value",1.0,gemini-3.1-flash-lite,2026-11-30
+3905287351,1,data,"Prepare monthly financial reporting packages, quarterly and annual financial statements, and assist with the preparation of the annual budget.",1.0,gemini-3.1-flash-lite,2026-11-30
+3902870023,1,data,"Advanced SQL, Advance Tableau. Experience building and maintaining Tableau dashboards.",1.0,gemini-3.1-flash-lite,2026-11-30
+3884439425,1,data,auditing payroll entries via excel downloads (pivot tables and vlookups),1.0,gemini-3.1-flash-lite,2026-11-30
+3905885146,1,data,The main function of the Data Analyst is to provide business intelligence support and supporting areas by means of both repeatable and ad hoc reporting.,1.0,gemini-3.1-flash-lite,2026-11-30
+3904363859,0,none,Engage customers in conversation to understand their needs and desires,1.0,gemini-3.1-flash-lite,2026-11-30
+3888962414,1,data,Includes development and testing of financial models using excel and other financial reporting systems.,1.0,gemini-3.1-flash-lite,2026-11-30
+3889770354,1,data,proactively utilize business analytics and customer insights to anticipate customer needs and support solution development.,0.9,gemini-3.1-flash-lite,2026-11-30
+3906234198,2,ai,"Collaborate with various cross-functional stakeholders to understand business goals, problems and process/data inefficiencies to translate them into strategic AI/Automation based solutions and roadmap.",1.0,gemini-3.1-flash-lite,2026-11-30
+3901947183,1,data,Reporting needs for quarterly and monthly reviews with customers (utilizing Business Object reports) as it relates to Rotunda daily orders.,1.0,gemini-3.1-flash-lite,2026-11-30
+3903874396,1,data,"Assist in preparing detailed global cash forecasts by country using the direct method, to enhance financial planning and analysis.",1.0,gemini-3.1-flash-lite,2026-11-30
+3884434279,1,data,"PPT, Excel is a must, Microsoft project, clarity",0.9,gemini-3.1-flash-lite,2026-11-30
+3902805250,1,data,"Monitor, analyzing, and interpreting business unit Human Resources metrics.",0.9,gemini-3.1-flash-lite,2026-11-30
+3903821959,1,data,Advanced level skill in Microsoft Excel (for example: V Look up and Pivot Tables).,1.0,gemini-3.1-flash-lite,2026-11-30
+3891017266,1,data,Knowledge of a wide range of qualitative and/or quantitative methods for the assessment and improvement of command level plans and programs.,0.9,gemini-3.1-flash-lite,2026-11-30
+3904390097,1,data,"You will be data-driven, own content testing and measurement, optimize for what drives successful product launches and customer deal closing.",1.0,gemini-3.1-flash-lite,2026-11-30
+3894588811,1,data,"Experience in Business Rules Management systems, Operations Research and Predictive Analytics are a plus.",1.0,gemini-3.1-flash-lite,2026-11-30
+3901343698,0,none,documenting new and existing business processes and opportunity specific business needs by partnering across all business units,0.9,gemini-3.1-flash-lite,2026-11-30
+3902321913,1,data,Perform advanced analytics to synthesize data into meaningful terms and identify relationships or trend,1.0,gemini-3.1-flash-lite,2026-11-30
+3902828774,1,data,This position is responsible for analyzing and interpreting data to provide insights that support business decisions.,1.0,gemini-3.1-flash-lite,2026-11-30
+3900980216,1,data,Solid experience performing financial analysis and creating forecasts,1.0,gemini-3.1-flash-lite,2026-11-30
+3906227596,2,ai,General acumen with AI technologies to enhance data solution development.,1.0,gemini-3.1-flash-lite,2026-11-30
+3886457191,0,none,"Ensures accurate and timely processing of all capital activity transactions including subscriptions, redemptions, transfers and name changes.",1.0,gemini-3.1-flash-lite,2026-11-30
+3901950218,0,none,"Handle onboarding, offboarding, benefits administration, COBRA, leaves of absence, employment status changes and other day-to-day recordkeeping and compliance related matters",0.9,gemini-3.1-flash-lite,2026-11-30
+3904012172,0,none,Create content for social media platforms and write engaging blogs.,1.0,gemini-3.1-flash-lite,2026-11-30
+3905845755,2,ai,"Use techniques which includes (but not limited to) Natural Language Processing, Machine Learning, Data Pipelining to build scalable models",1.0,gemini-3.1-flash-lite,2026-11-30
+3899531620,0,none,"Directly, or through subordinates, manage the project schedule, project contract documents, change management, project cost management, project records and documentation",1.0,gemini-3.1-flash-lite,2026-11-30
+3904070311,1,data,"Review and provide quality control on transaction calculations, partner economics, tax distributions, and other events throughout the partnership lifecycle",0.9,gemini-3.1-flash-lite,2026-11-30
+3900940786,2,ai,"Domain knowledge of machine learning and computer vision techniques for classification, detection, key attribute extraction, segmentation, or activity detection.",1.0,gemini-3.1-flash-lite,2026-11-30
+3887470903,1,data,"Experience building financial models in the investment banking industry, with the ability to prove a deep understanding of mergers and acquisitions concepts.",1.0,gemini-3.1-flash-lite,2026-11-30
+3901354551,1,data,Proficiency in data analysis and familiarity with marketing analytics tools,1.0,gemini-3.1-flash-lite,2026-11-30
+3905330588,1,data,Ability to reliably manipulate and analyze large data sets (industry and Visa) to identify meanings insights and recommendations for clients,1.0,gemini-3.1-flash-lite,2026-11-30
+3904700811,1,data,"Partner with the VP, Marketing and Director, Business Insights & Customer Service to project program results, determine coupon discounts, identify success criteria/opportunities, and conceive new program concepts, providing data-based analysis and strategic recommendations.",1.0,gemini-3.1-flash-lite,2026-11-30
+3904092338,1,data,"Expert using excel functions (pivot tables, vlookups, formulas/data calculations etc.) and Basic understanding of SQL / ability to run simple queries.",1.0,gemini-3.1-flash-lite,2026-11-30
+3901977944,1,data,"Monitor the transaction data detail submitted by the acquirers, or merchant processors, to ensure the accuracy and integrity of the data.",0.9,gemini-3.1-flash-lite,2026-11-30
+3891256053,0,none,Efficiently process vendor invoices with precision and adherence to company policies.,1.0,gemini-3.1-flash-lite,2026-11-30
+3891073504,2,ai,The Demand Insights team leverage machine learning to predict future customer demand and to plan the infrastructure capacity,1.0,gemini-3.1-flash-lite,2026-11-30
+3902758085,0,none,"Assist and resolve retirement plan participant requests and issues: Obtain account information, Answer questions, Execute transactions, Respond to plan questions, Process benefit payments",1.0,gemini-3.1-flash-lite,2026-11-30
