@@ -1,0 +1,214 @@
+"""
+Build 10 balanced 15-posting annotation packets from data/gold_labels.csv
+(5 shared overlap anchors + 10 packet postings = 15 per form, covering all
+100 gold job_ids) and generate a ready-to-run Google Apps Script
+(scripts/create_google_forms.gs) that creates all 10 Google Forms linked to
+one master response Google Sheet in a single click.
+
+Usage:
+  python scripts/make_annotation_packets.py
+"""
+
+import html
+import json
+from pathlib import Path
+import re
+
+import numpy as np
+import pandas as pd
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SAMPLE_CSV = REPO_ROOT / "data" / "postings_sample.csv"
+GOLD_CSV = REPO_ROOT / "data" / "gold_labels.csv"
+PACKETS_CSV = REPO_ROOT / "data" / "annotation_packets.csv"
+APPS_SCRIPT_OUT = REPO_ROOT / "scripts" / "create_google_forms.gs"
+
+# Five shared anchor postings included in EVERY packet (for human-human Cohen's kappa
+# AND so every attendee has personally coded the key cases discussed in Notebooks 01–04):
+#   - 3904961818 : Senior Project Manager (BioSpace)           [clean 0 · None]
+#   - 3891073504 : Technical Program Manager (Apex Systems)    [Rule 1 trap: 0 · None]
+#   - 3901667990 : Budget Consultant (Kearney & Company)       [subtle 1 · Data]
+#   - 3891807249 : Associate - Digital Strategy (BTSA)         [borderline 1/2 ML]
+#   - 3905845755 : Data Science Consultant (Dell Technologies) [clear 2 · AI]
+SHARED_ANCHOR_IDS = [3904961818, 3891073504, 3901667990, 3891807249, 3905845755]
+N_PACKETS = 10
+UNIQUE_PER_PACKET = 10
+MAX_DESC_CHARS = 3500  # comfortable reading length in Google Forms help text
+
+
+def clean_posting_text(raw_text: str) -> str:
+    text = html.unescape(str(raw_text))
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"https?://\S+|www\.\S+", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) > MAX_DESC_CHARS:
+        text = text[: MAX_DESC_CHARS - 20].rsplit(" ", 1)[0] + " ... [truncated]"
+    return text
+
+
+def build_packets(gold_jobs: pd.DataFrame, seed: int = 42) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+
+    anchors = gold_jobs.loc[gold_jobs["job_id"].isin(SHARED_ANCHOR_IDS)].copy()
+    assert len(anchors) == len(SHARED_ANCHOR_IDS), "Missing one or more anchor IDs in gold_labels.csv"
+
+    # Sort remaining 95 postings by class so round-robin assignment balances classes across packets
+    remaining = gold_jobs.loc[~gold_jobs["job_id"].isin(SHARED_ANCHOR_IDS)].copy()
+    remaining = remaining.sample(frac=1.0, random_state=seed).sort_values("code", kind="mergesort").reset_index(drop=True)
+
+    # Round-robin into 10 buckets: 5 buckets get 10 unique, 5 buckets get 9 unique -> top up those 5
+    # with 1 extra posting each from the remaining pool so all 10 packets have exact length 15
+    # and 100% of all 100 gold postings appear at least once.
+    buckets: list[list[int]] = [[] for _ in range(N_PACKETS)]
+    for idx, job_id in enumerate(remaining["job_id"].tolist()):
+        buckets[idx % N_PACKETS].append(int(job_id))
+
+    extra_pool = remaining["job_id"].tolist()
+    extra_cursor = 0
+    for b_idx in range(N_PACKETS):
+        while len(buckets[b_idx]) < UNIQUE_PER_PACKET:
+            candidate = int(extra_pool[extra_cursor])
+            extra_cursor += 1
+            if candidate not in buckets[b_idx]:
+                buckets[b_idx].append(candidate)
+
+    job_lookup = gold_jobs.set_index("job_id")
+    records = []
+    for p_num, unique_ids in enumerate(buckets, start=1):
+        packet_id = f"Packet_{p_num:02d}"
+        packet_ids = unique_ids + SHARED_ANCHOR_IDS
+        rng.shuffle(packet_ids)  # shuffle so shared anchors are mixed naturally throughout the form
+        for order, jid in enumerate(packet_ids, start=1):
+            row = job_lookup.loc[jid]
+            records.append(
+                {
+                    "packet_id": packet_id,
+                    "item_order": order,
+                    "is_overlap": int(jid in SHARED_ANCHOR_IDS),
+                    "job_id": int(jid),
+                    "title": str(row["title"]),
+                    "company_name": str(row["company_name"]) if pd.notna(row["company_name"]) else "Unknown",
+                    "occupation": str(row["occupation"]),
+                    "description_clean": row["description_clean"],
+                }
+            )
+
+    return pd.DataFrame(records)
+
+
+def render_apps_script(packets_df: pd.DataFrame) -> str:
+    grouped = {}
+    for packet_id, grp in packets_df.groupby("packet_id", sort=True):
+        grouped[packet_id] = [
+            {
+                "job_id": int(r["job_id"]),
+                "title": r["title"],
+                "company": r["company_name"],
+                "occupation": r["occupation"],
+                "description": r["description_clean"],
+            }
+            for _, r in grp.sort_values("item_order").iterrows()
+        ]
+
+    payload_json = json.dumps(grouped, ensure_ascii=False, indent=2)
+
+    return f"""/**
+ * Auto-generated by scripts/make_annotation_packets.py
+ *
+ * Creates 10 Google Forms (Packet_01 .. Packet_10, 15 postings each: 10 unique +
+ * 5 shared overlap anchors covering all 100 gold_labels.csv postings) and links
+ * all 10 forms to ONE master Google Sheet ("QTA Workshop — Attendee Gold Annotations").
+ *
+ * How to run (takes ~30 seconds):
+ *   1. Open https://script.google.com -> New project
+ *   2. Paste this entire file and click Save
+ *   3. Select function `createAllWorkshopForms` and click Run (approve permissions once)
+ *   4. Open the created Google Sheet URL printed in the Execution Log; its "Form_Links"
+ *      tab lists all 10 shareable Google Form links for participants!
+ */
+
+const CODEBOOK_SUMMARY = [
+  "Assign ONE code based strictly on the skills required OF THE APPLICANT:",
+  "  • 0 - None : No data analytics or AI skills (general business, admin, sales, basic Office, pure data entry).",
+  "  • 1 - Data : Analysing data, Excel modelling/pivots, SQL, Power BI/Tableau dashboards, stats/R/Python analysis.",
+  "  • 2 - AI   : Using generative AI (ChatGPT, Copilot, LLMs), prompt engineering, or building/using ML/AI models.",
+  "",
+  "Key rules: (1) Code the JOB, not the company tagline; (2) Data entry is 0; (3) Required or preferred both count, negated does not; (4) Highest level wins."
+].join("\\n");
+
+const CHOICES = ["0 - None", "1 - Data", "2 - AI"];
+
+const PACKETS = {payload_json};
+
+function createAllWorkshopForms() {{
+  const masterSheet = SpreadsheetApp.create("QTA Workshop — Attendee Gold Annotations");
+  const linksSheet = masterSheet.getActiveSheet();
+  linksSheet.setName("Form_Links");
+  linksSheet.appendRow(["Packet", "Shareable Form URL", "Edit URL"]);
+
+  const folder = DriveApp.createFolder("QTA Workshop — Annotation Forms");
+  DriveApp.getFileById(masterSheet.getId()).moveTo(folder);
+
+  const packetNames = Object.keys(PACKETS).sort();
+  packetNames.forEach(function(packetName) {{
+    const items = PACKETS[packetName];
+    const form = FormApp.create("QTA Workshop Coding · " + packetName + " (15 Postings)");
+    form.setDescription(CODEBOOK_SUMMARY);
+    form.setCollectEmail(false);
+
+    // Optional participant identifier for coder_id
+    form.addTextItem()
+      .setTitle("Your initials or nickname (optional, used only as coder_id)")
+      .setRequired(false);
+
+    items.forEach(function(item, idx) {{
+      const qTitle = "[" + item.job_id + "] " + item.title + " — " + item.company + " (" + item.occupation + ")";
+      const mc = form.addMultipleChoiceItem();
+      mc.setTitle(qTitle)
+        .setHelpText("Posting " + (idx + 1) + " of " + items.length + "\\n\\n" + item.description)
+        .setChoiceValues(CHOICES)
+        .setRequired(true);
+    }});
+
+    // Link form responses as a new tab inside the single master Google Sheet
+    form.setDestination(FormApp.DestinationType.SPREADSHEET, masterSheet.getId());
+    DriveApp.getFileById(form.getId()).moveTo(folder);
+
+    linksSheet.appendRow([packetName, form.getPublishedUrl(), form.getEditUrl()]);
+    Logger.log(packetName + " -> " + form.getPublishedUrl());
+  }});
+
+  Logger.log("========================================");
+  Logger.log("DONE! Master Google Sheet URL: " + masterSheet.getUrl());
+  Logger.log("All 10 forms & sheet saved in Drive folder: QTA Workshop — Annotation Forms");
+}}
+"""
+
+
+def main() -> None:
+    sample_df = pd.read_csv(SAMPLE_CSV)
+    gold_df = pd.read_csv(GOLD_CSV)
+
+    gold_jobs = gold_df[["job_id", "code"]].merge(
+        sample_df[["job_id", "title", "company_name", "occupation", "description"]],
+        on="job_id",
+        how="left",
+    )
+    gold_jobs["description_clean"] = gold_jobs["description"].apply(clean_posting_text)
+
+    packets_df = build_packets(gold_jobs)
+    packets_df.to_csv(PACKETS_CSV, index=False)
+
+    gs_code = render_apps_script(packets_df)
+    APPS_SCRIPT_OUT.write_text(gs_code, encoding="utf-8")
+
+    n_unique_covered = packets_df["job_id"].nunique()
+    print(f"Saved {len(packets_df)} packet rows ({N_PACKETS} packets × 15 postings) to {PACKETS_CSV}")
+    print(f"Unique gold job_ids covered: {n_unique_covered} / {len(gold_df)}")
+    print(f"Shared overlap anchors (in all {N_PACKETS} packets): {SHARED_ANCHOR_IDS}")
+    print(f"Generated Google Apps Script: {APPS_SCRIPT_OUT} ({len(gs_code) / 1024:.1f} KB)")
+
+
+if __name__ == "__main__":
+    main()
